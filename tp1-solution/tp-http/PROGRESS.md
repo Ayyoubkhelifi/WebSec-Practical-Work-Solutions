@@ -9,7 +9,7 @@ Dernière mise à jour : toutes les étapes de la fiche sont réalisées.
 
 ## Partie B — Formulaire GET
 - [x] Étape 4 : `public/get.php`, `method="get"`, `action="get.php"`, champs `nom` et `ville` avec attribut `name`
-- [x] Étape 5 : valeurs via `$_GET` avec valeur par défaut (`Anonyme` / `Inconnue`)
+- [x] Étape 5 : valeurs via `$_GET` avec valeur par défaut (`Anonyme` / `Inconnue`) — champs absents ET champs vides (formulaire soumis à vide) gérés
 - [x] Étape 6 : affichage de `$_SERVER['QUERY_STRING']` ; test nom=`Ali Ben`, ville=`Oran & environ`
 - [x] Étape 7 : observation URL / Réseau → Payload, lien de test `?nom=Sara&ville=Oran`
 
@@ -53,6 +53,7 @@ Dernière mise à jour : toutes les étapes de la fiche sont réalisées.
 | GET /headers.php | 200 + en-têtes `Content-Type: text/html; charset=UTF-8` et `X-Lab-HTTP: initiation` |
 | GET /get.php?nom=Ali+Ben&ville=Oran+%26+environ | $_GET décodé (`Ali Ben`, `Oran & environ`) et QUERY_STRING brute (`nom=Ali+Ben&ville=Oran+%26+environ`) |
 | GET /get.php (sans paramètres) | 200 + valeurs par défaut (Anonyme / Inconnue) |
+| GET /get.php?nom=&ville= (formulaire soumis vide) | 200 + valeurs par défaut (Anonyme / Inconnue) |
 | POST /post.php (curl -d nom=Ali&message=Bonjour) | 200, champs affichés après soumission, REQUEST_METHOD = POST |
 | GET /status.php?code=200/400/404/405 | 200 / 400 / 404 / 405 |
 | GET /status.php?code=500 | 400 (valeur refusée, comme exigé) |

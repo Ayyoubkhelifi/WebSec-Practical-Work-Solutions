@@ -5,9 +5,10 @@
 // - Étape 5 : valeurs lues dans $_GET avec valeur par défaut si absentes.
 // - Étape 6 : affichage de $_SERVER['QUERY_STRING'].
 
-// Étape 5 : valeur par défaut si le champ est absent
-$nom   = $_GET['nom']   ?? 'Anonyme';
-$ville = $_GET['ville'] ?? 'Inconnue';
+// Étape 5 : valeur par défaut si le champ est absent (pas d'URL ?nom=…)
+// OU vide (formulaire soumis sans saisir : ?nom=&ville= → chaîne vide)
+$nom   = isset($_GET['nom']) && $_GET['nom']   !== '' ? $_GET['nom']   : 'Anonyme';
+$ville = isset($_GET['ville']) && $_GET['ville'] !== '' ? $_GET['ville'] : 'Inconnue';
 
 // Étape 6 : chaîne brute telle que reçue (ex. : nom=Ali+Ben&ville=Oran+%26+environ)
 $chaineBrute = $_SERVER['QUERY_STRING'] ?? '';

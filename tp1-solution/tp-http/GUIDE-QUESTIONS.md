@@ -109,15 +109,23 @@ théoriques. Les réponses figurent également dans `RESULT.md`.
 - **Faire :** ouvrir `http://127.0.0.1:8080/get.php`.
 
 ### Étape 5 (pratique) — Afficher les valeurs via $_GET avec valeur par défaut
-- **Réalisé dans le code :**
+- **Réalisé dans le code :** valeur par défaut si le champ est **absent**
+  (accès direct à `get.php` sans `?nom=…`) **ou vide** (formulaire soumis
+  sans rien saisir → URL `?nom=&ville=`) :
   ```php
-  $nom   = $_GET['nom']   ?? 'Anonyme';
-  $ville = $_GET['ville'] ?? 'Inconnue';
+  // Au départ : $_GET['nom'] ?? 'Anonyme' → problème constaté : en
+  // soumettant le formulaire vide, 'nom' est PRÉSENT mais VIDE (chaîne
+  // ''), le ?? ne s'appliquait pas et la page affichait une chaîne vide.
+  $nom   = isset($_GET['nom'])   && $_GET['nom']   !== '' ? $_GET['nom']   : 'Anonyme';
+  $ville = isset($_GET['ville']) && $_GET['ville'] !== '' ? $_GET['ville'] : 'Inconnue';
   ```
-- **Faire :** charger `get.php` SANS paramètres → la page affiche
-  `nom = Anonyme` / `ville = Inconnue` (vérifié : sans paramètre, GET
-  donne bien ces valeurs par défaut). Puis soumettre le formulaire avec
-  n'importe quelles valeurs → la page affiche les valeurs saisies.
+- **Cas vérifiés en réel (curl, PHP 8.5.12) :**
+  - `GET /get.php` (champs absents) → `Anonyme` / `Inconnue`
+  - `GET /get.php?nom=&ville=` (formulaire vide soumis) → `Anonyme` / `Inconnue`
+  - `GET /get.php?nom=Ali+Ben&ville=Oran` → `Ali Ben` / `Oran`
+- **Faire :** ouvrir `get.php` (aucun champ → défauts) ; soumettre le
+  formulaire SANS saisir → défauts aussi ; remplir un champ → la valeur
+  saisie s'affiche.
 
 ### Étape 6 (pratique) — Afficher la chaîne brute + TEST à faire
 - **Réalisé dans le code :** valeur affichée de `$_SERVER['QUERY_STRING']`.

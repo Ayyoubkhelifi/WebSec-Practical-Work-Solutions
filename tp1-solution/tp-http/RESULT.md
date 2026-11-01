@@ -46,7 +46,10 @@ routage ni l'exécution du script.
 Réalisation : `get.php` avec formulaire `method="get" action="get.php"` et deux
 champs `nom` et `ville` portant chacun un attribut `name` ; affichage des
 valeurs récupérées via `$_GET` avec valeurs par défaut (`Anonyme` /
-`Inconnue`) ; affichage de `$_SERVER['QUERY_STRING']`.
+`Inconnue`) si le champ est absent **ou vide** — cas du formulaire soumis
+sans saisie (`?nom=&ville=` : la clé est présente mais contient une chaîne
+vide, aussi traitée comme absente) ; affichage de
+`$_SERVER['QUERY_STRING']`.
 
 Tests : nom = `Ali Ben` et ville = `Oran & environ` → URL
 `get.php?nom=Ali+Ben&ville=Oran+%26+environ` ; dans Réseau → Payload, le
